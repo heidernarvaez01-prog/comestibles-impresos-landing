@@ -513,14 +513,15 @@
     margin-inline: auto;
   }
   .cta-banner p {
-    color: #FBF0DEc0;
+    color: var(--wafer);
+    opacity: 0.75;
     max-width: 46ch;
     margin: 14px auto 0;
   }
   .cta-banner .hero-ctas { justify-content: center; margin-top: 28px; }
   .cta-banner .btn-primary { background: var(--ink); border-color: var(--ink); }
-  .cta-banner .btn-ghost { border-color: #FBF0DE55; color: var(--wafer); }
-  .cta-banner .btn-ghost:hover { background: #FBF0DE18; color: var(--wafer); }
+  .cta-banner .btn-ghost { border-color: color-mix(in srgb, var(--wafer) 55%, transparent); color: var(--wafer); }
+  .cta-banner .btn-ghost:hover { background: color-mix(in srgb, var(--wafer) 18%, transparent); color: var(--wafer); }
 
   /* ============================================================
      FOOTER
