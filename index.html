@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Comestibles Impresos — Emociones a Domicilio</title>
+<meta name="description" content="Tu foto, tu mensaje, impreso en obleas, donas, galletas y más. Regalos comestibles personalizados con entrega en CDMX y Edoméx." />
+<style>
+  /* ============================================================
+     TOKENS
+     Concept: a print shop that happens to work in sugar — every
+     token below borrows from bakery ingredients (wafer, cocoa,
+     butter) crossed with offset-printing language (ink, proof).
+     ============================================================ */
+  :root {
+    --wafer: #FBF0DE;       /* warm cream base, like a vanilla wafer */
+    --wafer-deep: #F3E4C8;  /* slightly toasted, for stripes/cards */
+    --ink: #C81444;         /* raspberry ink-red — the print accent */
+    --ink-soft: #C8144420;
+    --cocoa: #2E1B14;       /* near-black cocoa, primary text */
+    --cocoa-soft: #2E1B14b3;
+    --butter: #E8A23D;      /* golden wafer-edge, secondary accent */
+    --blush: #F4D9DD;       /* soft section wash */
+    --paper: #FFFDF8;       /* card ground, warmer than pure white */
+    --line: #2E1B1426;
+
+    --shadow-card: 0 1px 2px #2e1b1412, 0 12px 28px -14px #2e1b1440;
+    --shadow-pop: 0 18px 40px -18px #2e1b1455;
+
+    --font-display: Charter, "Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif;
+    --font-body: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --font-mono: "Consolas", "SFMono-Regular", Menlo, monospace;
+
+    color-scheme: light;
+  }
+
+  :root[data-theme="dark"] {
+    --wafer: #241610;
+    --wafer-deep: #2C1B14;
+    --ink: #FF5A80;
+    --ink-soft: #FF5A8025;
+    --cocoa: #FBF0DE;
+    --cocoa-soft: #FBF0DEb3;
+    --butter: #F0B25E;
+    --blush: #3A2420;
+    --paper: #2A1911;
+    --line: #FBF0DE22;
+    --shadow-card: 0 1px 2px #00000030, 0 14px 30px -14px #00000070;
+    --shadow-pop: 0 18px 44px -16px #000000a0;
+    color-scheme: dark;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --wafer: #241610;
+      --wafer-deep: #2C1B14;
+      --ink: #FF5A80;
+      --ink-soft: #FF5A8025;
+      --cocoa: #FBF0DE;
+      --cocoa-soft: #FBF0DEb3;
+      --butter: #F0B25E;
+      --blush: #3A2420;
+      --paper: #2A1911;
+      --line: #FBF0DE22;
+      --shadow-card: 0 1px 2px #00000030, 0 14px 30px -14px #00000070;
+      --shadow-pop: 0 18px 44px -16px #000000a0;
+      color-scheme: dark;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--wafer);
+    color: var(--cocoa);
+    font-family: var(--font-body);
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+  p { text-wrap: pretty; }
+
+  :focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  .wrap {
+    max-width: 1180px;
+    margin-inline: auto;
+    padding-inline: clamp(20px, 5vw, 56px);
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ink);
+  }
+
+  /* ============================================================
+     HALFTONE — decorative dot texture referencing print separations
+     ============================================================ */
+  .halftone {
+    background-image: radial-gradient(var(--cocoa-soft) 1px, transparent 1.4px);
+    background-size: 13px 13px;
+  }
+
+  /* ============================================================
+     HEADER
+     ============================================================ */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    backdrop-filter: saturate(160%) blur(10px);
+    background: color-mix(in srgb, var(--wafer) 86%, transparent);
+    border-bottom: 1px solid var(--line);
+  }
+  .header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 14px;
+  }
+  .brand {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .brand-mark {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+  .brand-by {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    color: var(--ink);
+    text-transform: uppercase;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 0.92rem;
+    padding: 12px 22px;
+    border-radius: 999px;
+    text-decoration: none;
+    border: 1.5px solid var(--cocoa);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, color 0.18s ease;
+  }
+  .btn-primary {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--wafer);
+    box-shadow: var(--shadow-card);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: var(--shadow-pop); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--cocoa);
+  }
+  .btn-ghost:hover { background: var(--cocoa); color: var(--wafer); }
+  .btn-small { padding: 9px 16px; font-size: 0.8rem; }
+
+  /* ============================================================
+     HERO — offset-print headline: two duplicate text layers
+     nudged apart in ink + butter, like a misregistered press run
+     ============================================================ */
+  .hero {
+    position: relative;
+    padding-block: clamp(48px, 8vw, 92px) clamp(56px, 9vw, 108px);
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.5;
+    mask-image: linear-gradient(to bottom, black, transparent 78%);
+  }
+  .hero-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: clamp(28px, 5vw, 64px);
+    align-items: center;
+  }
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; }
+  }
+
+  .press {
+    position: relative;
+    font-weight: 700;
+    font-size: clamp(2.4rem, 5.6vw, 4.1rem);
+    line-height: 1.03;
+    letter-spacing: -0.01em;
+    margin-block: 18px 20px;
+  }
+  .press em { font-style: italic; color: var(--ink); }
+  .press .layer {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--butter);
+    opacity: 0.55;
+    transform: translate(5px, 4px);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .press .layer { animation: drift 7s ease-in-out infinite alternate; }
+  }
+  @keyframes drift {
+    from { transform: translate(5px, 4px); }
+    to   { transform: translate(2px, 1px); }
+  }
+
+  .hero-sub {
+    max-width: 46ch;
+    font-size: clamp(1rem, 1.5vw, 1.14rem);
+    color: var(--cocoa-soft);
+  }
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 30px;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 22px;
+    margin-top: 34px;
+    flex-wrap: wrap;
+  }
+  .hero-meta div {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    color: var(--cocoa-soft);
+  }
+  .hero-meta strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    color: var(--cocoa);
+    font-weight: 700;
+  }
+
+  .hero-art {
+    position: relative;
+  }
+  .press-plate {
+    position: relative;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: var(--shadow-pop);
+    border: 10px solid var(--paper);
+    aspect-ratio: 4 / 5;
+  }
+  .press-plate img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .press-plate::after {
+    content: "PROOF · OK PARA IMPRIMIR";
+    position: absolute;
+    right: -34px;
+    top: 26px;
+    transform: rotate(38deg);
+    background: var(--ink);
+    color: var(--wafer);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 5px 44px;
+    box-shadow: 0 6px 16px #00000030;
+  }
+  .swatches {
+    position: absolute;
+    bottom: -18px;
+    left: 24px;
+    display: flex;
+    gap: 8px;
+  }
+  .swatch {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 3px solid var(--paper);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* ============================================================
+     SECTION SHELL
+     ============================================================ */
+  section { padding-block: clamp(56px, 8vw, 92px); }
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    margin-bottom: clamp(28px, 4vw, 44px);
+    flex-wrap: wrap;
+  }
+  .section-head h2 {
+    font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+    font-weight: 700;
+    max-width: 18ch;
+  }
+  .section-head p {
+    max-width: 40ch;
+    color: var(--cocoa-soft);
+    font-size: 0.98rem;
+  }
+
+  /* ============================================================
+     PROOF SHEET — horizontal contact-sheet gallery of the catalog
+     ============================================================ */
+  .proofsheet-scroller {
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    padding-bottom: 18px;
+    padding-inline: clamp(20px, 5vw, 56px);
+    margin-inline: calc(-1 * clamp(20px, 5vw, 56px));
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+    scrollbar-color: var(--ink) transparent;
+  }
+  .frame {
+    scroll-snap-align: start;
+    flex: 0 0 auto;
+    width: 218px;
+    background: var(--paper);
+    border-radius: 14px;
+    padding: 10px 10px 16px;
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--line);
+  }
+  .frame-photo {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--wafer-deep);
+  }
+  .frame-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+  .frame:hover .frame-photo img { transform: scale(1.06); }
+  .frame-num {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: color-mix(in srgb, var(--cocoa) 78%, transparent);
+    color: var(--wafer);
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.05em;
+    padding: 2px 7px;
+    border-radius: 5px;
+  }
+  .frame-title {
+    margin-top: 12px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.94rem;
+    line-height: 1.25;
+  }
+  .frame-price {
+    margin-top: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--ink);
+  }
+
+  /* ============================================================
+     INK STAMPS — value props as rubber-stamp badges
+     ============================================================ */
+  .stamps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+  }
+  @media (max-width: 860px) { .stamps { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 480px) { .stamps { grid-template-columns: 1fr; } }
+  .stamp {
+    text-align: center;
+    padding: 26px 16px;
+  }
+  .stamp-ring {
+    width: 76px;
+    height: 76px;
+    margin-inline: auto;
+    border-radius: 50%;
+    border: 2px dashed var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(-6deg);
+    color: var(--ink);
+  }
+  .stamp:nth-child(even) .stamp-ring { transform: rotate(5deg); }
+  .stamp-ring svg { width: 30px; height: 30px; }
+  .stamp h3 {
+    margin-top: 16px;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+  .stamp p {
+    margin-top: 6px;
+    font-size: 0.86rem;
+    color: var(--cocoa-soft);
+  }
+
+  /* ============================================================
+     TICKET — how it works, printed-receipt styling
+     ============================================================ */
+  .ticket-wrap { background: var(--blush); }
+  .ticket {
+    background: var(--paper);
+    border-radius: 16px;
+    box-shadow: var(--shadow-card);
+    padding: clamp(20px, 4vw, 36px);
+    position: relative;
+  }
+  .ticket::before, .ticket::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0;
+    height: 14px;
+    background: radial-gradient(circle at 12px 50%, transparent 7px, var(--blush) 7.5px) repeat-x;
+    background-size: 24px 14px;
+  }
+  .ticket::before { top: -7px; }
+  .ticket::after { bottom: -7px; transform: rotate(180deg); }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+  @media (max-width: 760px) { .steps { grid-template-columns: 1fr 1fr; gap: 28px 0; } }
+  .step {
+    padding: 8px 22px;
+    border-left: 1px dashed var(--line);
+  }
+  .step:first-child { border-left: none; }
+  @media (max-width: 760px) { .step:nth-child(odd) { border-left: none; } }
+  .step-no {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: var(--ink);
+  }
+  .step h3 {
+    margin-top: 10px;
+    font-size: 1.02rem;
+    font-weight: 700;
+  }
+  .step p {
+    margin-top: 6px;
+    font-size: 0.86rem;
+    color: var(--cocoa-soft);
+  }
+
+  /* ============================================================
+     CTA BANNER
+     ============================================================ */
+  .cta-banner {
+    background: var(--cocoa);
+    color: var(--wafer);
+    border-radius: 22px;
+    padding: clamp(36px, 6vw, 64px);
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+  .cta-banner h2 {
+    color: var(--wafer);
+    font-size: clamp(1.8rem, 4vw, 2.7rem);
+    max-width: 22ch;
+    margin-inline: auto;
+  }
+  .cta-banner p {
+    color: #FBF0DEc0;
+    max-width: 46ch;
+    margin: 14px auto 0;
+  }
+  .cta-banner .hero-ctas { justify-content: center; margin-top: 28px; }
+  .cta-banner .btn-primary { background: var(--ink); border-color: var(--ink); }
+  .cta-banner .btn-ghost { border-color: #FBF0DE55; color: var(--wafer); }
+  .cta-banner .btn-ghost:hover { background: #FBF0DE18; color: var(--wafer); }
+
+  /* ============================================================
+     FOOTER
+     ============================================================ */
+  footer {
+    padding-block: 30px;
+    border-top: 1px solid var(--line);
+    font-size: 0.82rem;
+    color: var(--cocoa-soft);
+  }
+  .footer-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  footer a { text-decoration: underline; text-underline-offset: 3px; }
+
+  ::selection { background: var(--ink); color: var(--wafer); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-row">
+    <a class="brand" href="#top">
+      <span class="brand-mark">Comestibles Impresos</span>
+      <span class="brand-by">por Emociones a Domicilio</span>
+    </a>
+    <a class="btn btn-primary btn-small" href="https://emoci-n-a-medida-v6mae.myshopify.com/collections/comestibles-impresos" target="_blank" rel="noopener">Ver catálogo</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero halftone">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Impresión comestible · CDMX y Edoméx</span>
+        <h1 class="press">
+          <span class="layer" aria-hidden="true">Tu foto favorita,<br />vuelta antojo.</span>
+          Tu foto favorita,<br />vuelta <em>antojo</em>.
+        </h1>
+        <p class="hero-sub">
+          Imprimimos tu mensaje, tu cara o tu diseño directo sobre obleas, donas, galletas y fresas con chocolate — comestible de verdad, no una foto encima del pastel.
+        </p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="https://emoci-n-a-medida-v6mae.myshopify.com/collections/comestibles-impresos" target="_blank" rel="noopener">
+            Elegir mi producto →
+          </a>
+          <a class="btn btn-ghost" href="#proofsheet">Ver los 12 diseños</a>
+        </div>
+        <div class="hero-meta">
+          <div><strong>12</strong>productos imprimibles</div>
+          <div><strong>24–48h</strong>tiempo de impresión</div>
+          <div><strong>$149</strong>desde, por pieza</div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="press-plate">
+          <img src="https://cdn.shopify.com/s/files/1/0939/6246/9560/files/40d59e_donas-tematicas-3.png" alt="Donas temáticas con diseño comestible impreso" loading="eager" />
+        </div>
+        <div class="swatches" aria-hidden="true">
+          <div class="swatch" style="background:#C81444"></div>
+          <div class="swatch" style="background:#E8A23D"></div>
+          <div class="swatch" style="background:#2E1B14"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="proofsheet">
+    <div class="wrap section-head">
+      <h2>El pliego de pruebas: 12 formas de imprimir cariño</h2>
+      <p>Cada producto es una base distinta para tu diseño — desliza para ver el catálogo completo antes de elegir el tuyo.</p>
+    </div>
+    <div class="proofsheet-scroller" id="scroller">
+      <!-- frames injected below -->
+    </div>
+  </section>
+
+  <section class="halftone">
+    <div class="wrap">
+      <div class="stamps">
+        <div class="stamp">
+          <div class="stamp-ring" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="14" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 20"/></svg>
+          </div>
+          <h3>Tu foto o tu texto</h3>
+          <p>Mándanos la imagen o el mensaje exacto que quieres ver impreso — sin plantillas genéricas.</p>
+        </div>
+        <div class="stamp">
+          <div class="stamp-ring" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a5 5 0 0 0-5 5c0 3 2 4 2 7a3 3 0 0 0 6 0c0-3 2-4 2-7a5 5 0 0 0-5-5Z"/><path d="M9 18h6M10 21h4"/></svg>
+          </div>
+          <h3>Tinta 100% comestible</h3>
+          <p>Certificada para alimentos, sin sabor ni textura extraña: se ve como una foto, sabe como el producto.</p>
+        </div>
+        <div class="stamp">
+          <div class="stamp-ring" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          </div>
+          <h3>Listo en 24–48h</h3>
+          <p>Producción bajo pedido: cada pieza se imprime cuando la ordenas, no antes.</p>
+        </div>
+        <div class="stamp">
+          <div class="stamp-ring" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h13l-4-4m4 4-4 4"/><path d="M17 5h1a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-1"/></svg>
+          </div>
+          <h3>Entrega a domicilio</h3>
+          <p>Cobertura en Ciudad de México y Estado de México, mismo día en horarios seleccionados.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ticket-wrap">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>De tu idea al bocado, en cuatro pasos</h2>
+      </div>
+      <div class="ticket">
+        <div class="steps">
+          <div class="step">
+            <span class="step-no">01 · PEDIDO</span>
+            <h3>Eliges el producto</h3>
+            <p>Oblea, dona, galleta, cupcake o fresa: cada uno imprime distinto, tú decides el lienzo.</p>
+          </div>
+          <div class="step">
+            <span class="step-no">02 · ARCHIVO</span>
+            <h3>Nos mandas el diseño</h3>
+            <p>Foto, dedicatoria, logo o los tres — por WhatsApp o al finalizar tu compra.</p>
+          </div>
+          <div class="step">
+            <span class="step-no">03 · PRENSA</span>
+            <h3>Lo imprimimos fresco</h3>
+            <p>Impresión comestible sobre el producto recién hecho, no una calcomanía pegada.</p>
+          </div>
+          <div class="step">
+            <span class="step-no">04 · ENTREGA</span>
+            <h3>Llega a la puerta</h3>
+            <p>Empacado para que el diseño llegue intacto, listo para sorprender.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta-banner halftone">
+        <span class="eyebrow" style="color:#FF7A9A">Tu turno en la prensa</span>
+        <h2>¿Qué foto merece volverse comestible hoy?</h2>
+        <p>Explora los 12 productos imprimibles y arma el regalo que nadie más puede copiar.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="https://emoci-n-a-medida-v6mae.myshopify.com/collections/comestibles-impresos" target="_blank" rel="noopener">
+            Ir al catálogo completo →
+          </a>
+          <a class="btn btn-ghost" href="https://wa.me/5215527137733?text=Hola%2C%20quiero%20un%20comestible%20impreso" target="_blank" rel="noopener">
+            Preguntar por WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <span>© 2026 Emociones a Domicilio — Comestibles Impresos</span>
+    <a href="https://emoci-n-a-medida-v6mae.myshopify.com/collections/comestibles-impresos" target="_blank" rel="noopener">emocionesadomicilio.com/comestibles-impresos</a>
+  </div>
+</footer>
+
+<script>
+  const products = [
+    { n: "01", title: "Obleas Personalizadas", price: "$299", img: "https://cdn.shopify.com/s/files/1/0939/6246/9560/files/947def_obleas-1_p2w3Vi.png" },
+    { n: "02", title: "Donas Temáticas Impresas", price: "$399", img: "https://cdn.shopify.com/s/files/1/0939/6246/9560/files/40d59e_donas-tematicas-3.png" },
+    { n: "03", title: "Donas Impresas 9 Piezas", price: "$389", img: "https://cdn.shopify.com/s/files/1/0939/6246/9560/files/donas-impresas_2e998618-79e3-4999-8462-a236e0b86dea.png" },
+    { n: "04", title: "Donas a tu Gusto — 6 Impresas", price: "$449", img: "https://cdn.shopify.com/s/files/1/0939/6246/9560/files/7a82e3_WhatsApp-Image-2026-02-25-at-4.33.21-PM.jpeg" },
+    { n: "05", title: "Cookies Love — Galletas Impresas", price: "$399", img: "https://cdn.shopify.com/s/files/1/0939/6246/9560/files/f292a8_cookielove-redonda_yGsw6U.png" },
+    { n: "06", title: "Box Tuki Tuki — Galletas Impresas", price: "$349", img: "https://cdn.shopify.com/s/files/1/0939/6246/9560/files/Box-tuki-tuki_gOzNkt_17b46812-3ec4-4309-bf17-5a54978c98ad.png" },
+    { n: "07", title: "Cupcakes Impresos — 6 piezas", price: "$399", img: "https://cdn.shopify.com/s/files/1/0939/6246/9560/files/478280_WhatsApp-Image-2026-02-06-at-11.52.57-AM.jpeg" },
+    { n: "08", title: "Mazapanes Impresos", price: "$149", img: "https://cdn.shopify.com/s/files/1/0939/6246/9560/files/400aee_mazapanes-2.jpeg" },
+    { n: "09", title: "Chocolove — Fresas Impresas con Chocolate", price: "$519", img: "https://cdn.shopify.com/s/files/1/0939/6246/9560/files/Chocolove2_W0A_7f28a339-41b1-4f64-b99d-dd7ef8880b92.png" },
+    { n: "10", title: "Mi Nuevo Vicio — Botana y Galletas Impresas", price: "$559", img: "https://cdn.shopify.com/s/files/1/0939/6246/9560/files/image_74fb0a34-a8af-4717-b259-557bd97ae36a.png" },
+    { n: "11", title: "Brunch Temático con Galletas Impresas", price: "$620", img: "https://cdn.shopify.com/s/files/1/0939/6246/9560/files/7e261c_tematico-2-1.jpeg" },
+    { n: "12", title: "Chocoflowers — Flores y Mamuts Impresos", price: "$749", img: "https://cdn.shopify.com/s/files/1/0939/6246/9560/files/086112_chocoflowers.jpg" }
+  ];
+
+  const scroller = document.getElementById("scroller");
+  scroller.innerHTML = products.map(p => `
+    <article class="frame">
+      <div class="frame-photo">
+        <span class="frame-num">Nº ${p.n}/12</span>
+        <img src="${p.img}" alt="${p.title}" loading="lazy" />
+      </div>
+      <p class="frame-title">${p.title}</p>
+      <p class="frame-price">desde ${p.price} MXN</p>
+    </article>
+  `).join("");
+</script>
+
+</body>
+</html>
